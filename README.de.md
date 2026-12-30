@@ -18,6 +18,16 @@ Der Fehlercode allein bedeutet jedoch nicht, dass bei jedem Betroffenen dieselbe
 
 Dieses Paket sammelt deshalb nachvollziehbare Befunde. Die allgemeine CBS-Auswertung ist von der speziellen Prüfung der beiden HvService-Referenzdateien getrennt. Es handelt sich nicht um ein universelles Werkzeug zur Behebung aller Windows-Updatefehler.
 
+## Unser ursprünglicher Fall in Kürze
+
+Betroffen war Windows 11 Home/Core, AMD64, Build 26300.10251. KB5143899 scheiterte mit 0x800f081f. Die Untersuchung führte zu zwei fehlenden HvService-Basissprachmanifesten der Version 10.0.26100.1 für en-US und de-DE; neuere verwandte Manifeste waren bereits vorhanden.
+
+Zwei archivierte DISM-Versuche mit Reparaturquellen endeten mit Exitcode 0, während die konkreten Dateien weiterhin fehlten. Passende Quelldateien wurden getrennt gefunden, Identitäten und Hashes geprüft und vorhandene verwandte Manifeste vor der gezielten historischen Wiederherstellung inventarisiert. Vor dem gesondert freigegebenen Windows-Eingriff wurde das Kopieren und Entfernen im Laborordner erprobt.
+
+Nach dem Ergänzen der beiden Dateien erreichte das Update den Zustand InstallPending. Erst nach dem Neustart dokumentierten die Nachweise Build 26300.10253 und das Zielpaket als Installed. Die gespeicherten Ausgaben von DISM ScanHealth und SFC verifyonly meldeten anschließend keine Beschädigung beziehungsweise Integritätsverletzungen; die abgefragten Neustartmarkierungen waren false.
+
+Der [vollständige Fallbericht](CASE-STUDY.de.md) enthält genaue Identitäten, Referenzhashes, Ablauf und Nachweisgrenzen. Dafür wurden Archivunterlagen geprüft; Windows-Reparatur und Gesundheitsprüfungen wurden nicht wiederholt. Der Verlauf stützt den Manifest-Hinweis, beweist aber keine ausschließliche Ursache oder vollständige Reparatur auf einem zweiten betroffenen PC.
+
 ## Rückmeldungen und Änderungsverlauf
 
 Unter [Neues Issue](https://github.com/charlie508010/CBS-Diagnostics-and-Report-Privacy/issues/new/choose) die deutsche oder englische Diagnosevorlage wählen. Sie fragt Systemversion, Update-/Fehlerangaben und nur die notwendigen Befunde ab. Ausschließlich manuell geprüfte, bereinigte Kopien anhängen; keine privaten Originalprotokolle oder Windows-Nutzdateien hochladen.

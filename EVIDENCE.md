@@ -28,3 +28,22 @@ security review and general compatibility. The MIT license has been selected.
 A successful process, update staging, reboot commit and component-store integrity are
 separate evidence items. Do not merge them into one success claim. The tools do not
 provide automatic authority for protected-store writes or independent human acceptance.
+
+## Archived case records reviewed on 2026-12-30
+
+The [English case study](CASE-STUDY.md) and [German case study](CASE-STUDY.de.md)
+now document the historical sequence in more detail. The earlier paragraph labels the outcome
+as reported historical evidence; for this documentation review, local archived records were
+also re-read, including absence inventories, two source-based DISM results, SFCFix's targeted
+copy log, the update result, the pre-reboot summary, the post-reboot package state and the
+ScanHealth/SFC output.
+
+The reviewed records distinguish two earlier DISM exit-0 results with both files still absent,
+the subsequent matched-file copy, InstallPending before reboot, and Installed/build 26300.10253
+afterward. The case-study provenance table records selected archive-file SHA-256 values.
+The full private archives and original complete CBS log are not published; the table is not
+a substitute for public raw evidence or independent reproduction.
+
+No repair, update installation, DISM health scan or SFC check was repeated for this write-up.
+The historical tests and current documentation review are separate. Complete second-PC
+repair confirmation and exclusive causality remain unresolved.

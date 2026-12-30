@@ -18,6 +18,16 @@ The error code does not establish that the same files are missing on every affec
 
 This package collects findings rather than applying that repair. General CBS findings are separate from the two specific HvService reference-file checks. It is not a universal Windows Update repair tool.
 
+## Our original case in brief
+
+The affected PC was Windows 11 Home/Core, AMD64, build 26300.10251. KB5143899 failed with 0x800f081f. The investigation identified two absent HvService base language manifests at version 10.0.26100.1, for en-US and de-DE; newer related manifests were already present.
+
+Two archived source-based DISM attempts returned exit 0 while the exact files remained absent. Matching source files were located separately, their identities and hashes checked, and existing related manifests inventoried before a targeted historical restoration. A laboratory copy/removal test preceded the separately authorized Windows intervention.
+
+After the two files were added, the update reached InstallPending. Only after reboot did the records show build 26300.10253 and the target package Installed. The saved DISM ScanHealth and SFC verifyonly outputs then reported no corruption/integrity violations; the queried restart flags were false.
+
+Read the [full case study](CASE-STUDY.md) for exact identities, reference hashes, the sequence and evidence limits. Archived records were reviewed for that write-up; Windows repair and health checks were not repeated. The sequence supports the missing-manifest lead but does not establish exclusive causality or a complete repair on a second affected PC.
+
 ## Feedback and change history
 
 Use [New issue](https://github.com/charlie508010/CBS-Diagnostics-and-Report-Privacy/issues/new/choose) and choose the English or German diagnostic-report template. It asks for the system version, update/error details and the minimum necessary evidence. Attach only manually reviewed, redacted copies; do not upload original private logs or Windows payload files.

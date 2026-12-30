@@ -4,6 +4,13 @@ English · [Deutsch](CHANGELOG.de.md)
 
 This log records changes to the published repository. A documentation entry is not a new script version or a GitHub Release.
 
+## 2026-12-30 — Original case documentation
+
+- Added English and German case studies covering system identifiers, the missing manifests, source checks, the targeted historical intervention and the post-reboot outcome.
+- Re-read archived local records and distinguished process exit 0, missing-file state, InstallPending, Installed and health-check output.
+- Added a case summary to both READMEs and linked the evidence review.
+- Documentation only: scripts, checksums and licensing are unchanged; no repair or health scan was run and no download package was created.
+
 ## 2026-12-30 — Repository guidance
 
 ### Added

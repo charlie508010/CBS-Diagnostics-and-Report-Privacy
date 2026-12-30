@@ -4,6 +4,13 @@
 
 Dieser Verlauf dokumentiert Änderungen am veröffentlichten Repository. Ein Dokumentationseintrag ist keine neue Skriptversion und kein GitHub-Release.
 
+## 2026-12-30 — Dokumentation des ursprünglichen Falls
+
+- Deutschen und englischen Fallbericht mit Systemangaben, fehlenden Manifesten, Quellenprüfung, gezieltem historischem Eingriff und Ergebnis nach dem Neustart ergänzt.
+- Lokale Archivnachweise erneut gelesen und Prozess-Exitcode 0, Dateifehlbestand, InstallPending, Installed und Ergebnisse der Gesundheitsprüfungen getrennt beschrieben.
+- Kurze Fallzusammenfassung in beiden READMEs und Verweis auf die Nachweisprüfung ergänzt.
+- Ausschließlich Dokumentation: Skripte, Prüfsummen und Lizenz unverändert; keine Reparatur oder Gesundheitsprüfung und kein zusätzliches Downloadpaket.
+
 ## 2026-12-30 — Hinweise im Repository
 
 ### Ergänzt
