@@ -18,6 +18,12 @@ Der Fehlercode allein bedeutet jedoch nicht, dass bei jedem Betroffenen dieselbe
 
 Dieses Paket sammelt deshalb nachvollziehbare Befunde. Die allgemeine CBS-Auswertung ist von der speziellen Prüfung der beiden HvService-Referenzdateien getrennt. Es handelt sich nicht um ein universelles Werkzeug zur Behebung aller Windows-Updatefehler.
 
+## Rückmeldungen und Änderungsverlauf
+
+Unter [Neues Issue](https://github.com/charlie508010/CBS-Diagnostics-and-Report-Privacy/issues/new/choose) die deutsche oder englische Diagnosevorlage wählen. Sie fragt Systemversion, Update-/Fehlerangaben und nur die notwendigen Befunde ab. Ausschließlich manuell geprüfte, bereinigte Kopien anhängen; keine privaten Originalprotokolle oder Windows-Nutzdateien hochladen.
+
+Der veröffentlichte Änderungsverlauf steht in [CHANGELOG.de.md](CHANGELOG.de.md). Die Skripte bleiben einzeln im Repository verfügbar; ein zusätzliches fertiges Downloadpaket wird nicht angeboten.
+
 ## Was macht welches Skript?
 
 | Datei | Aufgabe | Was wird geschrieben? |

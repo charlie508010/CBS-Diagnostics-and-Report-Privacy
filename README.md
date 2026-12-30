@@ -18,6 +18,12 @@ The error code does not establish that the same files are missing on every affec
 
 This package collects findings rather than applying that repair. General CBS findings are separate from the two specific HvService reference-file checks. It is not a universal Windows Update repair tool.
 
+## Feedback and change history
+
+Use [New issue](https://github.com/charlie508010/CBS-Diagnostics-and-Report-Privacy/issues/new/choose) and choose the English or German diagnostic-report template. It asks for the system version, update/error details and the minimum necessary evidence. Attach only manually reviewed, redacted copies; do not upload original private logs or Windows payload files.
+
+See [CHANGELOG.md](CHANGELOG.md) for the published change history. The scripts remain individually available in this repository; no separate ready-made download package is provided.
+
 ## What each script does
 
 | File | Role | Output |

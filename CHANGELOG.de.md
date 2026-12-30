@@ -1,0 +1,31 @@
+# Änderungsverlauf
+
+[English](CHANGELOG.md) · Deutsch
+
+Dieser Verlauf dokumentiert Änderungen am veröffentlichten Repository. Ein Dokumentationseintrag ist keine neue Skriptversion und kein GitHub-Release.
+
+## 2026-12-30 — Hinweise im Repository
+
+### Ergänzt
+
+- Deutsche und englische Issue-Vorlagen für Skriptprobleme und Diagnosebefunde.
+- Anleitung zum Anhängen ausschließlich notwendiger, manuell geprüfter und bereinigter Berichtskopien.
+- Getrennte Angaben zu Updateversuch, Diagnosezeitpunkt und älteren Protokollbefunden.
+- Deutscher und englischer Änderungsverlauf mit Verweisen in beiden READMEs.
+
+### Unverändert
+
+- Die vier ausführbaren Skripte und ihre veröffentlichten Prüfsummen.
+- Die Grenzen der Diagnose und des Datenschutzfilters; keine Garantie vollständiger Anonymisierung oder allgemeiner Kompatibilität.
+
+Die Skripte bleiben einzeln im Repository verfügbar. Es wurde kein zusätzliches fertiges Downloadpaket und kein GitHub-Release erstellt.
+
+## 2026-12-30 — Erste Veröffentlichung des Repositorys
+
+- Windows-CBS-Diagnostic.ps1 (Kopfkommentar: Version 1.1) mit zugehöriger Startdatei veröffentlicht.
+- Protect-DiagnosticReports.ps1 mit zugehöriger Startdatei veröffentlicht.
+- Deutsche und englische Bedienungsanleitungen, Hinweise zur manuellen Datenschutzprüfung und das illustrative Titelbild ergänzt.
+- MIT-Lizenz, rechtliche und Sicherheitshinweise, Offenlegung der KI-Unterstützung, Verweise auf Drittanbieter und Skriptprüfsummen ergänzt.
+- Umfang und Grenzen der bestehenden internen Prüfungen in EVIDENCE.md dokumentiert.
+
+Der erste Stand enthält Diagnose und Berichtsbereinigung. Windows-Reparaturhelfer, Windows-Manifeste, Updatepakete, ISOs und SFCFix sind nicht enthalten. Die historische Reparatur auf einem einzelnen PC belegt keine allgemeine Reparaturlösung.
