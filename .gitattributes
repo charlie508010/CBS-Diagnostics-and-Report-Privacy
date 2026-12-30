@@ -1,0 +1,8 @@
+# Preserve checked script bytes across clones, including Windows autocrlf settings.
+*.ps1 -text
+*.cmd -text
+*.png -text
+# Documentation remains ordinary UTF-8 text.
+*.md text eol=lf
+LICENSE text eol=lf
+SHA256SUMS.txt text eol=lf

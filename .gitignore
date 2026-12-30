@@ -1,0 +1,38 @@
+# Generated/private reports and evidence
+Protokolle/
+Bereinigt*/
+Backups/
+Practical/
+Tests_*/
+ReviewTests_*/
+EntryTests_*/
+Testnachweise/
+Diagnose.txt
+Diagnose.json
+Befunde.csv
+Privacy-Check.json
+*.log
+*.etl
+*.evtx
+# External Windows/software payloads are intentionally excluded
+*.exe
+*.dll
+*.sys
+*.mum
+*.cat
+*.manifest
+*.msu
+*.cab
+*.iso
+*.wim
+*.vhd
+*.vhdx
+*.zip
+# Local-only agent instructions and maintenance notes
+AGENTS.md
+AGENTS.override.md
+WORKFLOW.md
+SKILL.md
+Offline-Arbeitsregeln/
+skills/
+.codex-plugin/
