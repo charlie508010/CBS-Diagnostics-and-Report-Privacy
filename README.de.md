@@ -10,6 +10,17 @@ Windows-Updatefehler nachvollziehbar untersuchen und Diagnoseberichte vor dem Te
 
 **Status:** frühe Community-Version für Diagnose und Berichtsbereinigung. Die eigenen Skripte und die Dokumentation stehen unter der MIT-Lizenz. Das Titelbild ist eine KI-generierte Illustration, kein echter Diagnosebericht oder Testnachweis.
 
+## Ordnerstruktur
+
+| Ordner | Inhalt |
+|---|---|
+| [Diagnose](Diagnose/README.md) | Diagnoseskript und zugehörige Startdatei |
+| [Datenschutz](Datenschutz/README.md) | Bereinigungsskript und zugehörige Startdatei |
+| [Reparatur](Reparatur/README.md) | Vorhandene historische Fallberichte; kein ausführbarer Reparaturhelfer |
+| [Dokumentation](Dokumentation/README.md) | Prüfstand, KI-Unterstützung und Quellenhinweise |
+
+Lizenz, rechtliche und Sicherheitshinweise, Änderungsverlauf und Skriptprüfsummen bleiben im Hauptordner. Die Startdateien bleiben jeweils bei ihrem PowerShell-Skript. Die Ordnernamen sind in beiden Sprachfassungen identisch.
+
 ## Ausgangspunkt und Ziel
 
 Ausgangspunkt war ein eigener Fall: **KB5143899 scheiterte mit `0x800f081f` (`CBS_E_SOURCE_MISSING`)**. In den CBS-Protokollen wurden zwei fehlende HvService-Sprachmanifeste der Version `10.0.26100.1` für `en-US` und `de-DE` gefunden. Der historische Reparaturbericht beschreibt anschließend die erfolgreiche Installation auf diesem einen PC.
@@ -26,7 +37,7 @@ Zwei archivierte DISM-Versuche mit Reparaturquellen endeten mit Exitcode 0, wäh
 
 Nach dem Ergänzen der beiden Dateien erreichte das Update den Zustand InstallPending. Erst nach dem Neustart dokumentierten die Nachweise Build 26300.10253 und das Zielpaket als Installed. Die gespeicherten Ausgaben von DISM ScanHealth und SFC verifyonly meldeten anschließend keine Beschädigung beziehungsweise Integritätsverletzungen; die abgefragten Neustartmarkierungen waren false.
 
-Der [vollständige Fallbericht](CASE-STUDY.de.md) enthält genaue Identitäten, Referenzhashes, Ablauf und Nachweisgrenzen. Dafür wurden Archivunterlagen geprüft; Windows-Reparatur und Gesundheitsprüfungen wurden nicht wiederholt. Der Verlauf stützt den Manifest-Hinweis, beweist aber keine ausschließliche Ursache oder vollständige Reparatur auf einem zweiten betroffenen PC.
+Der [vollständige Fallbericht](Reparatur/CASE-STUDY.de.md) enthält genaue Identitäten, Referenzhashes, Ablauf und Nachweisgrenzen. Dafür wurden Archivunterlagen geprüft; Windows-Reparatur und Gesundheitsprüfungen wurden nicht wiederholt. Der Verlauf stützt den Manifest-Hinweis, beweist aber keine ausschließliche Ursache oder vollständige Reparatur auf einem zweiten betroffenen PC.
 
 ## Rückmeldungen und Änderungsverlauf
 
@@ -38,10 +49,10 @@ Der veröffentlichte Änderungsverlauf steht in [CHANGELOG.de.md](CHANGELOG.de.m
 
 | Datei | Aufgabe | Was wird geschrieben? |
 |---|---|---|
-| `Windows-CBS-Diagnostic.ps1` | Windows-Stand, unterstützte CBS-Fehlermuster und Komponentenidentitäten auswerten | Neue Diagnoseberichte |
-| `Start-Windows-CBS-Diagnostic.cmd` | Das Diagnoseskript mit Windows PowerShell starten und den Prozess-Exitcode anzeigen | Keine eigenen Berichte; das gestartete Diagnoseskript schreibt sie |
-| `Protect-DiagnosticReports.ps1` | Erkannte persönliche Angaben in vorhandenen Diagnoseberichten durch Platzhalter ersetzen | Neue bereinigte Kopien und eine Prüfzusammenfassung |
-| `Start-Report-Privacy.cmd` | Das Bereinigungsskript starten; dort den Berichtsordner angeben | Keine eigenen Berichte; das gestartete Bereinigungsskript schreibt die Kopien |
+| [Windows-CBS-Diagnostic.ps1](Diagnose/Windows-CBS-Diagnostic.ps1) | Windows-Stand, unterstützte CBS-Fehlermuster und Komponentenidentitäten auswerten | Neue Diagnoseberichte |
+| [Start-Windows-CBS-Diagnostic.cmd](Diagnose/Start-Windows-CBS-Diagnostic.cmd) | Das Diagnoseskript mit Windows PowerShell starten und den Prozess-Exitcode anzeigen | Keine eigenen Berichte; das gestartete Diagnoseskript schreibt sie |
+| [Protect-DiagnosticReports.ps1](Datenschutz/Protect-DiagnosticReports.ps1) | Erkannte persönliche Angaben in vorhandenen Diagnoseberichten durch Platzhalter ersetzen | Neue bereinigte Kopien und eine Prüfzusammenfassung |
+| [Start-Report-Privacy.cmd](Datenschutz/Start-Report-Privacy.cmd) | Das Bereinigungsskript starten; dort den Berichtsordner angeben | Keine eigenen Berichte; das gestartete Bereinigungsskript schreibt die Kopien |
 
 ### Windows-CBS-Diagnostic.ps1 – die Diagnose
 
@@ -87,10 +98,10 @@ Bei verweigertem Logzugriff zunächst den Code und die Fehlermeldung prüfen und
 
 ## Schritt für Schritt
 
-1. Die vier Skripte gemeinsam in einen lokalen Ordner herunterladen beziehungsweise entpacken. Den Quellcode vor der Ausführung ansehen.
-2. `Start-Windows-CBS-Diagnostic.cmd` öffnen.
-3. Den angezeigten neuen Berichtsordner unter `Protokolle` merken und `Diagnose.txt` lesen.
-4. Vor einer Weitergabe `Start-Report-Privacy.cmd` öffnen.
+1. Das Diagnosepaar unter Diagnose/ und das Bereinigungspaar unter Datenschutz/ speichern. Jede Startdatei muss neben ihrem PowerShell-Skript liegen. Den Quellcode vor der Ausführung ansehen.
+2. `Diagnose/Start-Windows-CBS-Diagnostic.cmd` öffnen.
+3. Den angezeigten neuen Berichtsordner unter `Diagnose/Protokolle` merken und `Diagnose.txt` lesen.
+4. Vor einer Weitergabe `Datenschutz/Start-Report-Privacy.cmd` öffnen.
 5. Den vollständigen Pfad des gerade erzeugten Berichtsordners eingeben.
 6. Die Kopien im neuen Unterordner `Bereinigt_…` manuell kontrollieren.
 7. Ausschließlich die kontrollierten Kopien oder einen benötigten Auszug weitergeben.
@@ -99,13 +110,13 @@ Wer die Dateien als `.txt`-Anhänge aus Microsoft Q&A herunterlädt, muss im Exp
 
 ### Optionale direkte Aufrufe
 
-In PowerShell aus dem Skriptordner ausführen. Die Beispielpfade durch die eigenen Ordner ersetzen:
+In PowerShell aus dem Hauptordner des Repositorys ausführen. Die Beispielpfade durch die eigenen Ordner ersetzen:
 
 ```powershell
-.\Windows-CBS-Diagnostic.ps1
-.\Windows-CBS-Diagnostic.ps1 -LogPath 'E:\CBS-Logs'
-.\Protect-DiagnosticReports.ps1 -ReportDirectory 'E:\CBS-Berichte\Diagnose'
-.\Protect-DiagnosticReports.ps1 -ReportDirectory 'E:\CBS-Berichte\Diagnose' -AdditionalSensitiveText 'Beispielname','Beispielfirma'
+.\Diagnose\Windows-CBS-Diagnostic.ps1
+.\Diagnose\Windows-CBS-Diagnostic.ps1 -LogPath 'E:\CBS-Logs'
+.\Datenschutz\Protect-DiagnosticReports.ps1 -ReportDirectory 'E:\CBS-Berichte\Diagnose'
+.\Datenschutz\Protect-DiagnosticReports.ps1 -ReportDirectory 'E:\CBS-Berichte\Diagnose' -AdditionalSensitiveText 'Beispielname','Beispielfirma'
 ```
 
 ## Welche Ergebnisdateien entstehen?
@@ -149,13 +160,13 @@ So können Erkennungsmuster, Erklärungen und Tests für zusätzliche Fälle erg
 
 In der übergeordneten Prüffassung bestanden **82 interne Fälle**: 29 bestehende Diagnoseprüfungen, 14 Datenschutzprüfungen, 35 neue Parser-/Vorprüfungsfälle und vier isolierte Einstiegstests des separaten Reparaturpiloten.
 
-Diese Zahl betrifft nicht ausschließlich die vier hier enthaltenen Skripte. Details stehen in [EVIDENCE.md](EVIDENCE.md). Auf dem bereits aktualisierten ursprünglichen PC wurden Diagnose und Berichtskopien erstellt. Eine vollständige Reparatur wurde dabei nicht durchgeführt.
+Diese Zahl betrifft nicht ausschließlich die vier hier enthaltenen Skripte. Details stehen in [EVIDENCE.md](Dokumentation/EVIDENCE.md). Auf dem bereits aktualisierten ursprünglichen PC wurden Diagnose und Berichtskopien erstellt. Eine vollständige Reparatur wurde dabei nicht durchgeführt.
 
 Eine unabhängige Sicherheitsprüfung und die Bestätigung des vollständigen Reparaturwegs auf einem zweiten betroffenen PC fehlen weiterhin. Keine dieser Prüfungen ist eine Virenfreiheitsbescheinigung oder eine Garantie für alle Systeme.
 
 ## Sicherheit, Lizenz und rechtliche Hinweise
 
-Das ist ein unabhängiges Community-Projekt. Es wird nicht als offizielles, von Microsoft oder OpenAI geprüftes beziehungsweise unterstütztes Werkzeug dargestellt. Entwicklung und Text wurden mit Unterstützung von OpenAI Codex erstellt; siehe [AI-ASSISTANCE.md](AI-ASSISTANCE.md).
+Das ist ein unabhängiges Community-Projekt. Es wird nicht als offizielles, von Microsoft oder OpenAI geprüftes beziehungsweise unterstütztes Werkzeug dargestellt. Entwicklung und Text wurden mit Unterstützung von OpenAI Codex erstellt; siehe [AI-ASSISTANCE.md](Dokumentation/AI-ASSISTANCE.md).
 
 Es gibt keine zusätzliche Zusicherung, dass jede Diagnose richtig, jede persönliche Angabe entfernt oder das Werkzeug für jeden Einsatzzweck geeignet ist. Haftungsbeschränkungen können nur im gesetzlich zulässigen Umfang gelten. Ein Haftungshinweis ist kein vollständiger Haftungsschutz und ersetzt keine individuelle Rechtsprüfung.
 
@@ -163,7 +174,7 @@ Die eigenen Skripte und die Dokumentation stehen unter der [MIT-Lizenz](LICENSE)
 
 Windows-Manifeste, MUM-/CAT-Dateien, Updatepakete, ISO-Abbilder, SFCFix und der experimentelle Reparaturhelfer sind nicht enthalten. Eine eigene Projektlizenz überträgt keine Rechte an solchen fremden Dateien.
 
-Weitere Informationen: [Rechtliche Hinweise](LEGAL-NOTICE.md), [Sicherheit und Datenschutz](SECURITY.md), [Fremdmaterial und Referenzen](THIRD-PARTY-NOTICES.md).
+Weitere Informationen: [Rechtliche Hinweise](LEGAL-NOTICE.md), [Sicherheit und Datenschutz](SECURITY.md), [Fremdmaterial und Referenzen](Dokumentation/THIRD-PARTY-NOTICES.md).
 
 ## Ursprung
 
@@ -173,8 +184,8 @@ Der historische Einzelfall und die dazugehörige Diskussion sind bei [Microsoft 
 
 [SHA256SUMS.txt](SHA256SUMS.txt) enthält die SHA-256-Prüfsummen der vier Skripte. Ein Vergleich zeigt, ob die heruntergeladenen Dateien mit diesem Stand übereinstimmen. Er beweist weder Virenfreiheit noch die Vertrauenswürdigkeit einer fremden Downloadquelle.
 
-Beispiel in PowerShell im Skriptordner:
+Beispiel in PowerShell im Hauptordner des Repositorys:
 
 ~~~powershell
-Get-FileHash -LiteralPath .\Windows-CBS-Diagnostic.ps1 -Algorithm SHA256
+Get-FileHash -LiteralPath .\Diagnose\Windows-CBS-Diagnostic.ps1 -Algorithm SHA256
 ~~~

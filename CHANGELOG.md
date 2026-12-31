@@ -4,6 +4,13 @@ English · [Deutsch](CHANGELOG.de.md)
 
 This log records changes to the published repository. A documentation entry is not a new script version or a GitHub Release.
 
+## 2026-12-31 — Repository layout
+
+- Grouped the existing scripts into Diagnose/ and Datenschutz/, keeping each launcher beside its PowerShell script.
+- Grouped historical case reports under Reparatur/ and supporting documentation under Dokumentation/.
+- Updated navigation, usage paths, report-sharing instructions and checksum paths; executable script bytes are unchanged.
+- Added folder indexes. No repair helper or ready-made download package was added.
+
 ## 2026-12-30 — Original case documentation
 
 - Added English and German case studies covering system identifiers, the missing manifests, source checks, the targeted historical intervention and the post-reboot outcome.

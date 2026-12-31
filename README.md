@@ -10,6 +10,17 @@ Local tools for investigating Windows servicing evidence and preparing report co
 
 **Status:** early community version for diagnostics and report redaction. Project-owned scripts and documentation are licensed under MIT. The header is an AI-generated illustration, not a real report or test result.
 
+## Repository structure
+
+| Folder | Contents |
+|---|---|
+| [Diagnose](Diagnose/README.md) | Diagnostic script and its launcher |
+| [Datenschutz](Datenschutz/README.md) | Report-redaction script and its launcher |
+| [Reparatur](Reparatur/README.md) | Existing historical case reports; no executable repair tool |
+| [Dokumentation](Dokumentation/README.md) | Verification evidence, AI-assistance disclosure and third-party references |
+
+Licensing, legal/security notices, changelogs and script checksums remain at repository level. Each launcher stays beside its PowerShell script. The folder names are the same in both language versions.
+
 ## Background and purpose
 
 The starting point was an individual case in which **KB5143899 failed with `0x800f081f` (`CBS_E_SOURCE_MISSING`)**. CBS named two missing HvService language manifests at version `10.0.26100.1`, for `en-US` and `de-DE`. The historical case report describes a successful installation after restoring them on that one PC.
@@ -26,7 +37,7 @@ Two archived source-based DISM attempts returned exit 0 while the exact files re
 
 After the two files were added, the update reached InstallPending. Only after reboot did the records show build 26300.10253 and the target package Installed. The saved DISM ScanHealth and SFC verifyonly outputs then reported no corruption/integrity violations; the queried restart flags were false.
 
-Read the [full case study](CASE-STUDY.md) for exact identities, reference hashes, the sequence and evidence limits. Archived records were reviewed for that write-up; Windows repair and health checks were not repeated. The sequence supports the missing-manifest lead but does not establish exclusive causality or a complete repair on a second affected PC.
+Read the [full case study](Reparatur/CASE-STUDY.md) for exact identities, reference hashes, the sequence and evidence limits. Archived records were reviewed for that write-up; Windows repair and health checks were not repeated. The sequence supports the missing-manifest lead but does not establish exclusive causality or a complete repair on a second affected PC.
 
 ## Feedback and change history
 
@@ -38,10 +49,10 @@ See [CHANGELOG.md](CHANGELOG.md) for the published change history. The scripts r
 
 | File | Role | Output |
 |---|---|---|
-| `Windows-CBS-Diagnostic.ps1` | Inspect Windows information, supported CBS error patterns and component identities | New diagnostic reports |
-| `Start-Windows-CBS-Diagnostic.cmd` | Launch the diagnostic script and show its process exit code | The launched script writes the reports |
-| `Protect-DiagnosticReports.ps1` | Replace recognized personal details in diagnostic reports | New redacted copies and a summary |
-| `Start-Report-Privacy.cmd` | Launch the privacy filter, which asks for the report folder | The launched script writes the copies |
+| [Windows-CBS-Diagnostic.ps1](Diagnose/Windows-CBS-Diagnostic.ps1) | Inspect Windows information, supported CBS error patterns and component identities | New diagnostic reports |
+| [Start-Windows-CBS-Diagnostic.cmd](Diagnose/Start-Windows-CBS-Diagnostic.cmd) | Launch the diagnostic script and show its process exit code | The launched script writes the reports |
+| [Protect-DiagnosticReports.ps1](Datenschutz/Protect-DiagnosticReports.ps1) | Replace recognized personal details in diagnostic reports | New redacted copies and a summary |
+| [Start-Report-Privacy.cmd](Datenschutz/Start-Report-Privacy.cmd) | Launch the privacy filter, which asks for the report folder | The launched script writes the copies |
 
 ### Windows-CBS-Diagnostic.ps1: diagnostic analysis
 
@@ -87,10 +98,10 @@ If log access is denied, review the code and error before deciding whether admin
 
 ## Step-by-step use
 
-1. Download or extract the four scripts into the same local folder and review the source.
-2. Run `Start-Windows-CBS-Diagnostic.cmd`.
-3. Note the new folder under `Protokolle` and read `Diagnose.txt`.
-4. Before sharing reports, run `Start-Report-Privacy.cmd`.
+1. Save the diagnosis pair under Diagnose/ and the privacy pair under Datenschutz/. Keep each launcher beside its PowerShell script and review the source before execution.
+2. Run `Diagnose/Start-Windows-CBS-Diagnostic.cmd`.
+3. Note the new folder under `Diagnose/Protokolle` and read `Diagnose.txt`.
+4. Before sharing reports, run `Datenschutz/Start-Report-Privacy.cmd`.
 5. Enter the full path of that diagnostic report folder.
 6. Manually review the copies in the new `Bereinigt_…` subfolder.
 7. Share only the reviewed copies or the minimum necessary excerpts.
@@ -99,13 +110,13 @@ For Microsoft Q&A `.txt` attachments, show file extensions in Explorer and remov
 
 ### Optional direct PowerShell commands
 
-Run from the script folder and replace the example paths with your own:
+Run from the repository root and replace the example paths with your own:
 
 ```powershell
-.\Windows-CBS-Diagnostic.ps1
-.\Windows-CBS-Diagnostic.ps1 -LogPath 'E:\CBS-Logs'
-.\Protect-DiagnosticReports.ps1 -ReportDirectory 'E:\CBS-Reports\Diagnosis'
-.\Protect-DiagnosticReports.ps1 -ReportDirectory 'E:\CBS-Reports\Diagnosis' -AdditionalSensitiveText 'Example Name','Example Organisation'
+.\Diagnose\Windows-CBS-Diagnostic.ps1
+.\Diagnose\Windows-CBS-Diagnostic.ps1 -LogPath 'E:\CBS-Logs'
+.\Datenschutz\Protect-DiagnosticReports.ps1 -ReportDirectory 'E:\CBS-Reports\Diagnosis'
+.\Datenschutz\Protect-DiagnosticReports.ps1 -ReportDirectory 'E:\CBS-Reports\Diagnosis' -AdditionalSensitiveText 'Example Name','Example Organisation'
 ```
 
 ## Output files
@@ -149,13 +160,13 @@ Additional cases can help improve recognition, explanations and regression tests
 
 The parent review passed **82 internal cases**: 29 existing diagnostic cases, 14 privacy cases, 35 new parser/preflight cases and four isolated entry tests of the separate experimental repair helper.
 
-That total is not exclusively a test count for the four scripts in this package. See [EVIDENCE.md](EVIDENCE.md). The normal diagnostic command and report redaction ran on the original already-updated PC. No complete repair was performed during those checks.
+That total is not exclusively a test count for the four scripts in this package. See [EVIDENCE.md](Dokumentation/EVIDENCE.md). The normal diagnostic command and report redaction ran on the original already-updated PC. No complete repair was performed during those checks.
 
 Independent security review and a complete second affected-PC repair confirmation are still absent. These checks are not a malware-free certificate or a guarantee for every system.
 
 ## Security, licensing and legal notes
 
-This is an independent community project, not an official tool reviewed, approved or supported by Microsoft or OpenAI. OpenAI Codex assisted with development and wording; see [AI-ASSISTANCE.md](AI-ASSISTANCE.md).
+This is an independent community project, not an official tool reviewed, approved or supported by Microsoft or OpenAI. OpenAI Codex assisted with development and wording; see [AI-ASSISTANCE.md](Dokumentation/AI-ASSISTANCE.md).
 
 No additional promise is made that every finding is correct, every personal detail is removed or the tools fit every purpose. Any liability limitation can operate only to the extent allowed by applicable law. A disclaimer is not blanket immunity or an individually reviewed legal opinion.
 
@@ -163,7 +174,7 @@ Project-owned scripts and documentation are licensed under the [MIT License](LIC
 
 Windows manifests, MUM/CAT files, update packages, ISOs, SFCFix and the experimental repair helper are not included. A project license does not grant rights to third-party payloads.
 
-Further information: [Legal notice](LEGAL-NOTICE.md), [Security and privacy](SECURITY.md), [Third-party materials and references](THIRD-PARTY-NOTICES.md).
+Further information: [Legal notice](LEGAL-NOTICE.md), [Security and privacy](SECURITY.md), [Third-party materials and references](Dokumentation/THIRD-PARTY-NOTICES.md).
 
 ## Original case
 
@@ -173,8 +184,8 @@ The historical individual case and discussion are documented on [Microsoft Q&A](
 
 [SHA256SUMS.txt](SHA256SUMS.txt) records SHA-256 hashes for the four scripts. Comparing a download with these hashes checks file identity, not malware freedom or the trustworthiness of a different download source.
 
-Example from the script folder in PowerShell:
+Example from the repository root in PowerShell:
 
 ~~~powershell
-Get-FileHash -LiteralPath .\Windows-CBS-Diagnostic.ps1 -Algorithm SHA256
+Get-FileHash -LiteralPath .\Diagnose\Windows-CBS-Diagnostic.ps1 -Algorithm SHA256
 ~~~

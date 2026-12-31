@@ -1,6 +1,6 @@
 # Fallbericht: KB5143899, 0x800f081f und zwei fehlende HvService-Manifeste
 
-[English](CASE-STUDY.md) · Deutsch · [Projektübersicht](README.de.md)
+[English](CASE-STUDY.md) · Deutsch · [Projektübersicht](../README.de.md)
 
 Hier beschreiben wir den Verlauf auf einem einzelnen betroffenen PC. Es handelt sich nicht um eine allgemeine Windows-Reparaturanleitung. Die Reparatur fand am 27. Dezember 2026 statt. Für diesen Bericht wurden die archivierten lokalen Nachweise am 30. Dezember erneut gelesen. Dabei wurde weder eine Reparatur oder Updateinstallation noch eine Windows-Gesundheitsprüfung wiederholt.
 
@@ -111,14 +111,14 @@ Für diesen Bericht wurden die folgenden lokalen Archivdateien erneut gelesen. V
 | `Endpruefung_20261227_042843/Ergebnis.json` | Build, Exitcodes und Neustartmarkierungen nach dem Neustart | `F5BB04C64EF1BC09D127D557156ACA576D25ABF9BFC37C64BC7AA1AC7C5E3B89` |
 | `Endpruefung_20261227_042843/Paketstatus.json` | Zielpaket im Zustand Installed | `91B52D4AF39A2498B599F3964DDFFA84029AC1675429AB2437B2C4B345191104` |
 
-Die frühere öffentliche Diskussion steht bei [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/a/13110138). Skriptprüfungen und ihre gesonderten Grenzen sind in [EVIDENCE.md](EVIDENCE.md) beschrieben. OpenAI Codex unterstützte Untersuchung und Formulierung; siehe [AI-ASSISTANCE.md](AI-ASSISTANCE.md).
+Die frühere öffentliche Diskussion steht bei [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/a/13110138). Skriptprüfungen und ihre gesonderten Grenzen sind in [EVIDENCE.md](../Dokumentation/EVIDENCE.md) beschrieben. OpenAI Codex unterstützte Untersuchung und Formulierung; siehe [AI-ASSISTANCE.md](../Dokumentation/AI-ASSISTANCE.md).
 
 ## Was sich auf andere Fälle übertragen lässt
 
 Der Verlauf ist damit vereinbar, dass die fehlenden Manifeste ein Hindernis waren. Er beweist weder eine ausschließliche Ursache noch, weshalb die Dateien verschwanden. Eine vollständige Reparatur auf einem zweiten betroffenen PC ist weiterhin nicht bestätigt. Auch ein Hyper-V-bezogener Komponentenname erklärt allein nicht die Entstehung des ursprünglichen Fehlers.
 
-Für einen anderen Rechner müssen dessen Windows-/Buildangaben, Zeitpunkt des fehlgeschlagenen Versuchs, passende Komponentenidentität und aktueller Dateistand erfasst werden. Gleicher Fehlercode, gleiche KB-Nummer oder ähnliche Dateinamen reichen nicht. Das [Diagnoseskript](README.de.md#was-macht-welches-skript) kann Befunde sammeln; begrenzte Protokollabdeckung und ältere Einträge müssen weiterhin berücksichtigt werden.
+Für einen anderen Rechner müssen dessen Windows-/Buildangaben, Zeitpunkt des fehlgeschlagenen Versuchs, passende Komponentenidentität und aktueller Dateistand erfasst werden. Gleicher Fehlercode, gleiche KB-Nummer oder ähnliche Dateinamen reichen nicht. Das [Diagnoseskript](../README.de.md#was-macht-welches-skript) kann Befunde sammeln; begrenzte Protokollabdeckung und ältere Einträge müssen weiterhin berücksichtigt werden.
 
 Nur notwendige, manuell geprüfte und bereinigte Auszüge über die [Diagnosevorlagen](https://github.com/charlie508010/CBS-Diagnostics-and-Report-Privacy/issues/new/choose) teilen. Weitere nachvollziehbare Fälle können Erkennung und Tests erweitern. Sie erweitern nicht automatisch die Reparaturkompatibilität.
 
-Eine Dateisicherung und eine Rücknahmeprobe im Labor garantieren keinen Rollback einer teilweise installierten Windows-Aktualisierung. Es gibt keine allgemeine Reparatur- oder Anonymisierungsgarantie; die [rechtlichen und betrieblichen Grenzen](LEGAL-NOTICE.md) gelten weiterhin.
+Eine Dateisicherung und eine Rücknahmeprobe im Labor garantieren keinen Rollback einer teilweise installierten Windows-Aktualisierung. Es gibt keine allgemeine Reparatur- oder Anonymisierungsgarantie; die [rechtlichen und betrieblichen Grenzen](../LEGAL-NOTICE.md) gelten weiterhin.

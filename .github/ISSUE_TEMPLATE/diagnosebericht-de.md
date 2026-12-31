@@ -46,7 +46,7 @@ Vorhandene Dateien, passende Namen und alte Fehlereinträge beweisen allein kein
 
 Bitte bevorzugt einen möglichst kleinen relevanten Auszug als Codeblock einfügen. Falls erforderlich, kann stattdessen eine manuell geprüfte, bereinigte Berichtskopie angehängt werden.
 
-1. Start-Report-Privacy.cmd für den Diagnoseberichtsordner ausführen.
+1. Datenschutz/Start-Report-Privacy.cmd für den Diagnoseberichtsordner ausführen.
 2. Die neuen Kopien unter Bereinigt_... öffnen und anhand von README.de.md manuell prüfen.
 3. Nur notwendige Dateien aus diesem Unterordner teilen. Wenn GitHub eine Dateiendung nicht annimmt, eine zusätzliche Kopie mit angehängtem .txt erstellen; den Inhalt dabei unverändert lassen.
 4. Im GitHub-Issue-Editor die geprüfte Kopie anhängen oder einen kurzen geprüften Auszug einfügen. Vorschau und Anhänge vor dem Absenden kontrollieren.

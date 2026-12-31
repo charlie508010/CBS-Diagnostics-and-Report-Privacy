@@ -31,7 +31,7 @@ provide automatic authority for protected-store writes or independent human acce
 
 ## Archived case records reviewed on 2026-12-30
 
-The [English case study](CASE-STUDY.md) and [German case study](CASE-STUDY.de.md)
+The [English case study](../Reparatur/CASE-STUDY.md) and [German case study](../Reparatur/CASE-STUDY.de.md)
 now document the historical sequence in more detail. The earlier paragraph labels the outcome
 as reported historical evidence; for this documentation review, local archived records were
 also re-read, including absence inventories, two source-based DISM results, SFCFix's targeted

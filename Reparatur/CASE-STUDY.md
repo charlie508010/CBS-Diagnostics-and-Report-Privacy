@@ -1,6 +1,6 @@
 # Case study: KB5143899, 0x800f081f and two missing HvService manifests
 
-English · [Deutsch](CASE-STUDY.de.md) · [Project overview](README.md)
+English · [Deutsch](CASE-STUDY.de.md) · [Project overview](../README.md)
 
 This is the history of one affected PC, not a universal Windows repair procedure. The repair took place on 27 December 2026. Archived local records were checked again for this write-up on 30 December; no repair, update installation or Windows health scan was repeated for this documentation.
 
@@ -111,14 +111,14 @@ The following local archive records were re-read for this account. Full logs and
 | `Endpruefung_20261227_042843/Ergebnis.json` | Post-reboot build, exits and restart flags | `F5BB04C64EF1BC09D127D557156ACA576D25ABF9BFC37C64BC7AA1AC7C5E3B89` |
 | `Endpruefung_20261227_042843/Paketstatus.json` | Target package Installed | `91B52D4AF39A2498B599F3964DDFFA84029AC1675429AB2437B2C4B345191104` |
 
-The earlier public discussion is on [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/a/13110138). Script testing and its separate limitations are documented in [EVIDENCE.md](EVIDENCE.md). OpenAI Codex assisted with the investigation and this write-up; see [AI-ASSISTANCE.md](AI-ASSISTANCE.md).
+The earlier public discussion is on [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/a/13110138). Script testing and its separate limitations are documented in [EVIDENCE.md](../Dokumentation/EVIDENCE.md). OpenAI Codex assisted with the investigation and this write-up; see [AI-ASSISTANCE.md](../Dokumentation/AI-ASSISTANCE.md).
 
 ## What carries over to another case
 
 The sequence is consistent with the missing manifests being a blocker. It does not establish exclusive causality, explain why the files disappeared, or confirm the complete repair on a second affected PC. Hyper-V-related names alone also do not establish how the original damage arose.
 
-For another system, collect its Windows/build details, the exact failed-attempt time, the matching component identity and the current file state. A shared error code, KB number or filename is insufficient. The [diagnostic script](README.md#what-each-script-does) can help collect evidence; partial log coverage and historical entries still require review.
+For another system, collect its Windows/build details, the exact failed-attempt time, the matching component identity and the current file state. A shared error code, KB number or filename is insufficient. The [diagnostic script](../README.md#what-each-script-does) can help collect evidence; partial log coverage and historical entries still require review.
 
 Share only necessary, manually checked, redacted excerpts through the [diagnostic issue templates](https://github.com/charlie508010/CBS-Diagnostics-and-Report-Privacy/issues/new/choose). Additional reproducible cases can help extend recognition and tests. They do not automatically extend repair compatibility.
 
-A file backup and a laboratory removal test do not guarantee rollback of a partially installed Windows update. The project makes no universal repair or anonymization guarantee; [legal and operational limits](LEGAL-NOTICE.md) remain applicable.
+A file backup and a laboratory removal test do not guarantee rollback of a partially installed Windows update. The project makes no universal repair or anonymization guarantee; [legal and operational limits](../LEGAL-NOTICE.md) remain applicable.

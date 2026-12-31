@@ -4,6 +4,13 @@
 
 Dieser Verlauf dokumentiert Änderungen am veröffentlichten Repository. Ein Dokumentationseintrag ist keine neue Skriptversion und kein GitHub-Release.
 
+## 2026-12-31 — Ordnerstruktur
+
+- Vorhandene Skripte unter Diagnose/ und Datenschutz/ eingeordnet; jede Startdatei bleibt bei ihrem PowerShell-Skript.
+- Historische Fallberichte unter Reparatur/ und ergänzende Dokumentation unter Dokumentation/ zusammengefasst.
+- Navigation, Bedienungspfade, Hinweise zum Teilen von Berichten und Prüfsummenpfade angepasst; Skriptbytes unverändert.
+- Ordnerübersichten ergänzt. Kein Reparaturhelfer und kein zusätzliches fertiges Downloadpaket hinzugefügt.
+
 ## 2026-12-30 — Dokumentation des ursprünglichen Falls
 
 - Deutschen und englischen Fallbericht mit Systemangaben, fehlenden Manifesten, Quellenprüfung, gezieltem historischem Eingriff und Ergebnis nach dem Neustart ergänzt.

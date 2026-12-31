@@ -46,7 +46,7 @@ File presence, matching names and historical errors do not by themselves establi
 
 Prefer the smallest useful excerpt in a code block. You may instead attach a manually reviewed, redacted report copy if needed.
 
-1. Run Start-Report-Privacy.cmd on your diagnostic report folder.
+1. Run Datenschutz/Start-Report-Privacy.cmd on your diagnostic report folder.
 2. Open the new Bereinigt_... copies and review them manually as described in README.md.
 3. Share only necessary files from that subfolder. If GitHub does not accept a file extension, make an additional copy with a final .txt extension; keep the contents unchanged.
 4. In the GitHub issue editor, attach the reviewed copy or paste a short reviewed excerpt. Check the preview and attachments before submitting.
